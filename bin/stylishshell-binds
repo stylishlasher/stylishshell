@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# StylishShell runtime binds for Hyprland (run after login or after hyprctl reload).
+set -u
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+P="$ROOT/src"
+
+b() { hyprctl eval "hl.bind(\"$1\", hl.dsp.exec_cmd(\"$2\"))" >/dev/null 2>&1 || true; }
+u() { hyprctl eval "hl.unbind(\"$1\")" >/dev/null 2>&1 || true; }
+
+# Drop DSH/rice binds that would shadow StylishShell.
+for k in \
+  "SUPER + R" "ALT + Space" "SUPER + A" "SUPER + N" "SUPER + V" "SUPER + G" \
+  "SUPER + U" "SUPER + L" "SUPER + W" "SUPER + period" "SUPER + slash" \
+  "SUPER + Escape" "SUPER + SHIFT + G" "SUPER + ALT + W" "SUPER + ALT + D" \
+  "SUPER + SHIFT + R" "SUPER + TAB" "ALT + TAB" "Print" "SHIFT + Print"; do
+  u "$k"
+done
+for n in $(seq 1 12); do u "F$n"; done
+
+b "SUPER + R" "qs ipc -p $P call launcher toggle"
+b "ALT + Space" "qs ipc -p $P call launcher toggle"
+b "SUPER + A" "qs ipc -p $P call shell toggleSidebar"
+b "SUPER + 0" "qs ipc -p $P call overview toggle"
+b "SUPER + U" "qs ipc -p $P call settings toggle"
+b "SUPER + W" "qs ipc -p $P call wallpaper toggle"
+b "SUPER + L" "qs ipc -p $P call lock lock"
+b "SUPER + SHIFT + G" "qs ipc -p $P call shell toggleGame"
+b "SUPER + Escape" "qs ipc -p $P call power toggle"
+b "SUPER + period" "qs ipc -p $P call launcher emoji"
+b "SUPER + V" "qs ipc -p $P call launcher clipboard"
+b "SUPER + slash" "qs ipc -p $P call cheatsheet toggle"
+for n in $(seq 1 12); do
+  b "F$n" "qs ipc -p $P call fkeys run $n"
+done

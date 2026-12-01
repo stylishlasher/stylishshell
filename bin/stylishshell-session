@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Start StylishShell at Hyprland login and install its binds.
+set -u
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+P="$ROOT/src"
+
+# let the wallpaper helper (rice-walls awww) finish first
+sleep 2
+for i in $(seq 1 20); do
+  awww query 2>/dev/null | grep -q 'image: ' && break
+  sleep 0.2
+done
+
+hypr_binds() {
+  if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+    "$ROOT/bin/stylishshell-binds"
+  fi
+}
+
+if pgrep -f "^qs -p ${P}$" >/dev/null 2>&1; then
+  hypr_binds
+  exit 0
+fi
+
+setsid qs -p "$P" > /tmp/stylishshell.log 2>&1 &
+sleep 2
+hypr_binds

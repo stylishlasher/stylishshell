@@ -1,0 +1,17 @@
+Frame 1.0 Frame.qml
+Bar 1.0 Bar.qml
+Sidebar 1.0 Sidebar.qml
+Dashboard 1.0 Dashboard.qml
+SnowLayer 1.0 SnowLayer.qml
+GamePanel 1.0 GamePanel.qml
+BrowserWindow 1.0 BrowserWindow.qml
+DesktopMenu 1.0 DesktopMenu.qml
+LauncherWindow 1.0 LauncherWindow.qml
+SettingsWindow 1.0 SettingsWindow.qml
+OverviewWindow 1.0 OverviewWindow.qml
+WallpaperPicker 1.0 WallpaperPicker.qml
+SetupWindow 1.0 SetupWindow.qml
+WidgetPicker 1.0 WidgetPicker.qml
+PowerMenu 1.0 PowerMenu.qml
+StatusPopup 1.0 StatusPopup.qml
+CheatSheet 1.0 CheatSheet.qml

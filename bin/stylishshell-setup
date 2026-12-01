@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Открыть первоначальную настройку StylishShell.
+set -euo pipefail
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+exec qs ipc -p "$ROOT/src" call setup open

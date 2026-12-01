@@ -1,0 +1,10 @@
+# Local state / build output
+*.log
+__pycache__/
+.qmlformat.ini
+
+# References and personal working copies
+refs/
+docs/screenshots/
+*.bak
+*.bak.*

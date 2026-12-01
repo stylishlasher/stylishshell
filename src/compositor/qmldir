@@ -1,0 +1,5 @@
+singleton Compositor 1.0 Compositor.qml
+HyprlandBackend 1.0 HyprlandBackend.qml
+CompositorProbe 1.0 CompositorProbe.qml
+MangoBackend 1.0 MangoBackend.qml
+NiriBackend 1.0 NiriBackend.qml

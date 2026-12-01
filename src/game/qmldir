@@ -1,0 +1,12 @@
+singleton GameStore 1.0 GameStore.qml
+GameOverlay 1.0 GameOverlay.qml
+GameCrosshair 1.0 GameCrosshair.qml
+GameTaskbar 1.0 GameTaskbar.qml
+GameWidgetWindow 1.0 GameWidgetWindow.qml
+ResourcesContent 1.0 ResourcesContent.qml
+MixerContent 1.0 MixerContent.qml
+RecorderContent 1.0 RecorderContent.qml
+NotesContent 1.0 NotesContent.qml
+ImageContent 1.0 ImageContent.qml
+FpsContent 1.0 FpsContent.qml
+CrosshairSettingsContent 1.0 CrosshairSettingsContent.qml
