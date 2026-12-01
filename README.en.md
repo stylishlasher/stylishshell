@@ -1,6 +1,6 @@
 # StylishShell
 
-🇷🇺 [Русский](README.ru.md) · 🇬🇧 English
+🇷🇺 [Русский](README.md) · 🇬🇧 English
 
 **SIGNAL** — a Quickshell dashboard for Hyprland: strict Material You from the wallpaper (matugen), glyph-rice geometry (dense surfaces merged into screen edges, dot-matrix) and Serpantinum atmosphere (edge-anchored panels, seasonal layer).
 
